@@ -113,12 +113,13 @@ export const CONTACT_INFO = {
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Hanuman+Nagar+Panchgaon+Road+Kolhapur+416007+Maharashtra&z=14&output=embed',
   region: 'Kolhapur, Maharashtra — Serving Maharashtra, Karnataka & India',
-  logoSrc: '/assets/aistudio/Omega_Consultants_Logo-final.jpg_88cf1ea0.jpeg',
+  logoSrc: '/images/omega-logo.webp',
+  logoFallbackSrc: '/images/omega-logo.png',
   brochurePdf: '/assets/aistudio/INTRO-GHATGE-PATIL-26-27_e8c5c73a.pdf',
 };
 
 export const HERO_MEDIA = {
-  motorImage: '/src/assets/images/hero_industrial_motor_1795326766194.jpg',
+  motorImage: '/images/hero-motor.webp',
   motorAlt:
     'Industrial electric motor coupled to rotating machinery with mounted vibration monitoring sensor',
 };
@@ -269,7 +270,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Tracks the onset and progression of rotating machinery faults early using baseline signatures, FFT frequency spectra, and VDI, ISO & BS standards.',
     detailedExplanation:
       'Our condition monitoring program—available under annual or seasonal contracts—identifies critical assets, establishes post-overhaul baselines, defines alarm limits, and performs periodic spectrum analysis. Early detection allows your maintenance team to plan interventions before breakdowns interrupt crushing or power generation.',
-    image: '/src/assets/images/service_vibration_analysis_1795326765648.jpg',
+    image: '/images/service-vibration.webp',
     imageAlt:
       'Condition monitoring engineer collecting triaxial vibration measurements on an industrial motor bearing housing',
     highlights: [
@@ -306,7 +307,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Precision on-site dynamic balancing for rotors, ID/FD/SA fans, blowers, and centrifugal baskets—without dismantling or off-site transport.',
     detailedExplanation:
       'Dust accumulation, blade erosion, and process wear cause rotor unbalance that destroys bearings and foundations. Omega Consultants performs single-plane and dual-plane dynamic balancing directly on installed machinery at operating speed, saving crane work, transport risk, and days of production downtime.',
-    image: '/src/assets/images/service_fan_balancing_1795326764542.jpg',
+    image: '/images/service-balancing.webp',
     imageAlt:
       'Large industrial centrifugal blower impeller prepared for on-site dynamic balancing',
     highlights: [
@@ -343,7 +344,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Precise laser positioning of coupled machine shafts to cut radial wear, vibration, energy consumption, and premature bearing or seal failure.',
     detailedExplanation:
       'Laser alignment of shafts ensures coaxial positioning between driver and driven units using high-accuracy optical laser technology. By eliminating angular and parallel offset across couplings, plants achieve quieter operation, lower power draw, and significantly longer component service life.',
-    image: '/src/assets/images/service_laser_alignment_1795326763026.jpg',
+    image: '/images/service-alignment.webp',
     imageAlt:
       'Precision optical laser shaft alignment heads mounted across an industrial motor-to-pump coupling',
     highlights: [
@@ -380,7 +381,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Specialized planetary gearbox tooth fault detection, foundation rocking identification, and natural frequency testing to prevent structural failure.',
     detailedExplanation:
       'Beyond routine checks, Omega Consultants delivers deep mechanical diagnostics for complex drivetrain failures—catching broken or chipped gear teeth in planetary and high-speed gearboxes, identifying improper machine foundations causing rocking instability, and pinpointing natural frequencies responsible for destructive resonance.',
-    image: '/src/assets/images/service_troubleshooting_1795326764008.jpg',
+    image: '/images/service-gearbox.webp',
     imageAlt:
       'Engineer inspecting vibration waveforms on a diagnostic laptop beside a heavy industrial gearbox',
     highlights: [
@@ -417,7 +418,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Comprehensive Non-Destructive Testing including Ultrasonic Testing (UT), Magnetic Particle Inspection (MPI), and Dye Penetrant Testing (DP).',
     detailedExplanation:
       'Ensure structural integrity of critical shafts, rollers, welded joints, castings, and pressure vessels without causing damage. Our experienced NDT team performs on-site Ultrasonic Testing (UT) for internal flaws, Magnetic Particle Inspection (MPI) for surface/sub-surface cracks on ferromagnetic parts, and Dye Penetrant Testing (DP) for fine surface discontinuities.',
-    image: '/src/assets/images/industry_steel_1795326762050.jpg',
+    image: '/images/industry-steel.webp',
     imageAlt:
       'Heavy industrial steel bay representing non-destructive testing of shafts, welds, and structural components',
     highlights: [
@@ -454,7 +455,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       'On-site thermal stress relieving services and precision ultrasonic thickness measurements for boiler and boiling house pressure parts.',
     detailedExplanation:
       'High-temperature welding repairs and continuous steam operation induce residual thermal stress and progressive wall-thinning erosion. We provide controlled stress relieving services alongside systematic thickness measurements of boiler tubes, headers, drums, and boiling house pressure parts to maintain safe operating margins.',
-    image: '/src/assets/images/industry_power_1795326762159.jpg',
+    image: '/images/industry-power.webp',
     imageAlt:
       'Industrial power plant boilers and steam infrastructure requiring pressure part thickness inspection',
     highlights: [
@@ -535,7 +536,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Sugar & Co-Generation',
     description: 'Zero unplanned stops through peak crushing and export seasons.',
     criticalAssets: 'Mill turbines · Planetary gearboxes · Fiberizers · Centrifugal baskets',
-    image: '/src/assets/images/industry_manufacturing_1795326765072.jpg',
+    image: '/images/industry-sugar.webp',
     imageAlt: 'Continuous industrial processing plant floor for sugar and co-generation equipment',
   },
   {
@@ -543,7 +544,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Power Plants',
     description: 'Safeguard powerhouse turbines, draft fans, and boiler integrity.',
     criticalAssets: 'Steam turbines · Boiler feed pumps · ID/FD/SA fans · Boiler pressure parts',
-    image: '/src/assets/images/industry_power_1795326762159.jpg',
+    image: '/images/industry-power.webp',
     imageAlt: 'Power generation station with boilers, cooling towers, and turbine bay',
   },
   {
@@ -551,7 +552,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Heavy Engineering & Foundries',
     description: 'Protect critical shafts, welds, and castings with precision NDT.',
     criticalAssets: 'UT/MPI/DP weld checks · Overhead drives · Heavy gearboxes · Stress relieving',
-    image: '/src/assets/images/industry_steel_1795326762050.jpg',
+    image: '/images/industry-steel.webp',
     imageAlt: 'Heavy engineering and steel facility with cranes and industrial coils',
   },
   {
@@ -559,7 +560,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Cement & Process Industry',
     description: 'Keep high-inertia fans, kilns, and heavy reducers balanced.',
     criticalAssets: 'Exhaust fans · Kiln drives · Raw mills · Resonance bump testing',
-    image: '/src/assets/images/industry_cement_1795326765839.jpg',
+    image: '/images/industry-cement.webp',
     imageAlt: 'Cement and heavy process facility with rotary kilns and storage silos',
   },
 ];

@@ -104,7 +104,7 @@ export function AboutPage({
             <div className="lg:col-span-6">
               <div className="h-full min-h-[320px] rounded-xl overflow-hidden border border-slate-200 bg-[#0F293A]">
                 <ResilientImage
-                  src="/src/assets/images/service_troubleshooting_1795326764008.jpg"
+                  src="/images/service-gearbox.webp"
                   alt="Omega Consultants diagnostic engineer evaluating industrial gearbox waveforms"
                   fallbackTitle="Industrial Field Diagnostics"
                   className="w-full h-full object-cover"

@@ -51,7 +51,7 @@ export function useSeo({
       ? ogImage.startsWith('http')
         ? ogImage
         : `${currentOrigin}${ogImage}`
-      : `${currentOrigin}/assets/aistudio/Omega_Consultants_Logo-final.jpg_88cf1ea0.jpeg`;
+      : `${currentOrigin}/images/omega-og.jpg`;
 
     const socialTitle = ogTitle || title;
     const socialDescription = ogDescription || description;

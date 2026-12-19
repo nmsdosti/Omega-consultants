@@ -7,6 +7,7 @@ interface ResilientImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function ResilientImage({
@@ -15,6 +16,7 @@ export function ResilientImage({
   className = 'w-full h-full object-cover',
   fallbackTitle,
   loading = 'lazy',
+  fetchPriority = 'auto',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -40,6 +42,8 @@ export function ResilientImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

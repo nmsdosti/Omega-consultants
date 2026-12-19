@@ -193,6 +193,7 @@ export function HeroSection({
                 src={HERO_MEDIA.motorImage}
                 alt={HERO_MEDIA.motorAlt}
                 loading="eager"
+                fetchPriority="high"
                 fallbackTitle="Omega Consultants — Condition Monitoring"
                 className="w-full h-full object-cover"
               />

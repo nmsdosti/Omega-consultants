@@ -50,13 +50,21 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
           aria-label="Omega Consultants Home"
           className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B74A8] rounded cursor-pointer"
         >
-          <img
-            src={CONTACT_INFO.logoSrc}
-            alt="Omega Consultants"
-            className={`w-auto object-contain transition-all duration-200 ${
-              scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'
-            }`}
-          />
+          <picture>
+            <source srcSet={CONTACT_INFO.logoSrc} type="image/webp" />
+            <img
+              src={CONTACT_INFO.logoFallbackSrc}
+              alt="Omega Consultants"
+              width={205}
+              height={44}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className={`w-auto object-contain transition-all duration-200 ${
+                scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'
+              }`}
+            />
+          </picture>
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}

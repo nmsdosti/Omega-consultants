@@ -21,11 +21,18 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
               aria-label="Omega Consultants Home"
               className="inline-flex items-center bg-white rounded-md px-3.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6A825] cursor-pointer"
             >
-              <img
-                src={CONTACT_INFO.logoSrc}
-                alt="Omega Consultants"
-                className="h-9 w-auto object-contain"
-              />
+              <picture>
+                <source srcSet={CONTACT_INFO.logoSrc} type="image/webp" />
+                <img
+                  src={CONTACT_INFO.logoFallbackSrc}
+                  alt="Omega Consultants"
+                  width={168}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-9 w-auto object-contain"
+                />
+              </picture>
             </button>
 
             <p className="text-sm font-medium text-[#E6A825]">

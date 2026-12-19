@@ -115,7 +115,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '6 min read',
     publishedDate: 'November 2026',
     publishedIso: '2026-11-20',
-    image: '/src/assets/images/service_vibration_analysis_1795326765648.jpg',
+    image: '/images/service-vibration.webp',
     imageAlt:
       'Engineer measuring triaxial vibration on critical industrial rotating equipment',
     excerpt:
@@ -164,7 +164,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     publishedDate: 'November 2026',
     publishedIso: '2026-11-11',
-    image: '/src/assets/images/service_fan_balancing_1795326764542.jpg',
+    image: '/images/service-balancing.webp',
     imageAlt:
       'Large industrial centrifugal blower impeller prepared for on-site dynamic balancing',
     excerpt:
@@ -213,7 +213,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     publishedDate: 'November 2026',
     publishedIso: '2026-11-04',
-    image: '/src/assets/images/service_laser_alignment_1795326763026.jpg',
+    image: '/images/service-alignment.webp',
     imageAlt:
       'Laser shaft alignment sensor units mounted on an industrial motor and pump coupling',
     excerpt:
@@ -250,7 +250,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '6 min read',
     publishedDate: 'October 2026',
     publishedIso: '2026-10-24',
-    image: '/src/assets/images/service_troubleshooting_1795326764008.jpg',
+    image: '/images/service-gearbox.webp',
     imageAlt:
       'Diagnostic analysis of industrial gearbox vibration waveforms and frequencies',
     excerpt:
@@ -293,7 +293,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     publishedDate: 'October 2026',
     publishedIso: '2026-10-15',
-    image: '/src/assets/images/industry_steel_1795326762050.jpg',
+    image: '/images/industry-steel.webp',
     imageAlt:
       'Heavy steel industrial equipment inspected with non-destructive testing methods',
     excerpt:
@@ -334,7 +334,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     publishedDate: 'October 2026',
     publishedIso: '2026-10-05',
-    image: '/src/assets/images/industry_power_1795326762159.jpg',
+    image: '/images/industry-power.webp',
     imageAlt:
       'Industrial powerhouse boilers and pressure piping inspected for remaining wall thickness',
     excerpt:
