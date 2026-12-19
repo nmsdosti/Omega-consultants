@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-petrol-950: #091B26;
+  --color-petrol-900: #0F293A;
+  --color-petrol-800: #163A50;
+  --color-petrol-700: #1F4E69;
+
+  --color-omega-blue: #0B74A8;
+  --color-omega-blue-hover: #085E8A;
+  --color-omega-blue-soft: #E8F4FA;
+
+  --color-omega-gold: #E6A825;
+  --color-omega-gold-hover: #CF951B;
+  --color-omega-gold-deep: #A66F05;
+  --color-omega-gold-soft: #FDF6E3;
+
+  --color-canvas: #F7F9FB;
+  --color-mist: #EEF4F8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0F293A;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural precision grid for light sections */
+.bg-precision-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 41, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 58, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle engineering grid for deep petrol contrast canvases */
+.bg-precision-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Clean dual-tone Omega brand accent rule (Cerulean + Amber Gold) */
+.omega-accent-rule {
+  background: linear-gradient(90deg, #E6A825 0%, #E6A825 32%, #0B74A8 32%, #0B74A8 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

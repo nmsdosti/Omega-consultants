@@ -1,0 +1,8 @@
+{
+  "name": "Omega Consultants",
+  "description": "Vibration Condition Monitoring, Fault Diagnosis, Laser Shaft Alignment, In-Situ Dynamic Balancing, NDT (UT, MPI, DP), Stress Relieving & Boiler Pressure Part Thickness Measurements — Kolhapur, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
