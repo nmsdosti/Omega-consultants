@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import {
   CONTACT_INFO,
   CORE_SERVICES,
@@ -89,15 +89,6 @@ export function AboutPage({
                   <span>View Our 34+ Clients</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
-                <a
-                  href={CONTACT_INFO.brochurePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-slate-300 text-[#0F293A] font-display font-semibold text-sm rounded-md hover:border-[#0B74A8] hover:text-[#0B74A8] transition-colors"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Company Profile (PDF)</span>
-                </a>
               </div>
             </div>
 

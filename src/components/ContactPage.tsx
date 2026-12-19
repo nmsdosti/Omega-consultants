@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import {
   CheckCircle2,
   ExternalLink,
-  FileText,
   Mail,
   MapPin,
   MessageCircle,
@@ -255,16 +254,6 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                     <span>Call Now</span>
                   </a>
                 </div>
-
-                <a
-                  href={CONTACT_INFO.brochurePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 border border-slate-300 rounded-md text-xs font-medium text-[#0F293A] hover:border-[#0B74A8] hover:text-[#0B74A8] transition-colors"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Download Introductory Profile (PDF)</span>
-                </a>
               </div>
             </div>
 

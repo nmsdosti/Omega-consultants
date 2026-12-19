@@ -115,7 +115,6 @@ export const CONTACT_INFO = {
   region: 'Kolhapur, Maharashtra — Serving Maharashtra, Karnataka & India',
   logoSrc: '/images/omega-logo.webp',
   logoFallbackSrc: '/images/omega-logo.png',
-  brochurePdf: '/assets/aistudio/INTRO-GHATGE-PATIL-26-27_e8c5c73a.pdf',
 };
 
 export const HERO_MEDIA = {

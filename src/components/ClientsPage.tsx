@@ -1,38 +1,33 @@
-import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Building2, MapPin, Search } from 'lucide-react';
-import { VALUABLE_CLIENTS } from '../data/siteData';
+import { ArrowRight, Factory, MapPin, ShieldCheck } from 'lucide-react';
+import { ClientLogoMarquee } from './ClientLogoMarquee';
 
 interface ClientsPageProps {
   onRequestAudit: () => void;
 }
 
+const REGIONAL_STATS = [
+  {
+    value: '34+',
+    label: 'Active Plant Sites',
+    detail: 'Sugar mills, co-generation plants, power stations & agro-industrial units.',
+    icon: Factory,
+  },
+  {
+    value: '21',
+    label: 'Maharashtra Units',
+    detail: 'Covering Kolhapur, Satara, Pune, Sangli, Solapur, Beed & Ahmednagar belts.',
+    icon: MapPin,
+  },
+  {
+    value: '13',
+    label: 'Karnataka Units',
+    detail: 'Supporting Belagavi, Bagalkot, Vijayapura & Haveri industrial clusters.',
+    icon: ShieldCheck,
+  },
+];
+
 export function ClientsPage({ onRequestAudit }: ClientsPageProps) {
-  const [selectedState, setSelectedState] = useState<'All' | 'Maharashtra' | 'Karnataka'>('All');
-  const [query, setQuery] = useState('');
-
-  const mhCount = useMemo(
-    () => VALUABLE_CLIENTS.filter((c) => c.state === 'Maharashtra').length,
-    []
-  );
-  const kaCount = useMemo(
-    () => VALUABLE_CLIENTS.filter((c) => c.state === 'Karnataka').length,
-    []
-  );
-
-  const filteredClients = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return VALUABLE_CLIENTS.filter((client) => {
-      const matchState = selectedState === 'All' || client.state === selectedState;
-      const matchQuery =
-        !q ||
-        client.name.toLowerCase().includes(q) ||
-        client.location.toLowerCase().includes(q) ||
-        client.sector.toLowerCase().includes(q);
-      return matchState && matchQuery;
-    });
-  }, [selectedState, query]);
-
   return (
     <div className="pt-16 sm:pt-20">
       {/* Header Banner */}
@@ -55,121 +50,64 @@ export function ClientsPage({ onRequestAudit }: ClientsPageProps) {
               Our Valuable Customers
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Omega Consultants is proud to support leading cooperative and private sugar
-              factories, co-generation power projects, and agro-industrial plants across{' '}
-              {mhCount} sites in Maharashtra and {kaCount} sites in Karnataka.
+              Omega Consultants is proud to partner with leading cooperative and private sugar
+              factories, co-generation power projects, and agro-industrial plants across
+              Maharashtra and Karnataka.
             </p>
           </motion.div>
         </div>
         <div className="h-1 w-full omega-accent-rule absolute bottom-0 left-0" aria-hidden="true" />
       </section>
 
-      {/* Filter Toolbar */}
-      <section className="bg-white border-b border-slate-200 py-5 sticky top-[57px] sm:top-[61px] z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div
-            role="group"
-            aria-label="Filter clients by state"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F7F9FB] rounded-lg border border-slate-200"
-          >
-            {(
-              [
-                { key: 'All', label: `All Plants (${VALUABLE_CLIENTS.length})` },
-                { key: 'Maharashtra', label: `Maharashtra (${mhCount})` },
-                { key: 'Karnataka', label: `Karnataka (${kaCount})` },
-              ] as const
-            ).map((tab) => {
-              const active = selectedState === tab.key;
+      {/* Regional Presence Metrics */}
+      <section className="bg-white border-b border-slate-200 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            {REGIONAL_STATS.map((stat) => {
+              const Icon = stat.icon;
               return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setSelectedState(tab.key)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                    active
-                      ? 'bg-[#0B74A8] text-white shadow-sm'
-                      : 'text-[#0F293A]/80 hover:text-[#0F293A]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
+                <div key={stat.label} className="py-5 md:py-2 md:px-8 first:md:pl-0 last:md:pr-0">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-lg bg-[#E8F4FA] text-[#0B74A8] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <span className="font-display font-bold text-3xl text-[#0F293A] tabular-nums">
+                      {stat.value}
+                    </span>
+                  </div>
+                  <p className="font-display font-semibold text-base text-[#0F293A]">
+                    {stat.label}
+                  </p>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    {stat.detail}
+                  </p>
+                </div>
               );
             })}
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search
-              className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search plant or city..."
-              aria-label="Search valuable customers"
-              className="w-full pl-10 pr-4 py-2 text-sm rounded-md border border-slate-300 bg-white text-[#0F293A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B74A8]"
-            />
           </div>
         </div>
       </section>
 
-      {/* Client Directory Grid */}
-      <section className="bg-[#F7F9FB] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {filteredClients.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
-              <p className="font-display font-semibold text-lg text-[#0F293A] mb-2">
-                No matching plant found
-              </p>
-              <p className="text-sm text-slate-600 mb-5">
-                Clear the search filter to browse all {VALUABLE_CLIENTS.length} customer plants.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('');
-                  setSelectedState('All');
-                }}
-                className="px-5 py-2.5 bg-[#0B74A8] text-white text-sm font-medium rounded-md hover:bg-[#085E8A] transition-colors cursor-pointer"
-              >
-                Show All Customers
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200 bg-white rounded-xl overflow-hidden shadow-sm">
-              {filteredClients.map((client, idx) => (
-                <div
-                  key={client.id}
-                  className="p-5 sm:p-6 border-r border-b border-slate-200 hover:bg-[#EEF4F8]/60 transition-colors flex flex-col justify-between gap-3"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
-                      <span className="font-mono tabular-nums text-[#0B74A8] font-medium">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>
-                        {client.state} · {client.sector}
-                      </span>
-                    </div>
-                    <h2 className="font-display font-semibold text-base text-[#0F293A] leading-snug flex items-start gap-2">
-                      <Building2
-                        className="w-4 h-4 text-[#B57B09] shrink-0 mt-1"
-                        aria-hidden="true"
-                      />
-                      <span>{client.name}</span>
-                    </h2>
-                  </div>
-                  <p className="text-xs text-slate-500 flex items-center gap-1.5 pl-6">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-                    <span>{client.location}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+      {/* Continuous Dual-Row Client Logo Marquee */}
+      <section className="bg-[#F7F9FB] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
+          <p className="text-sm font-medium text-[#0B74A8] mb-2">Industrial Partners</p>
+          <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-[#0F293A]">
+            Trusted by leading sugar, co-generation &amp; power groups
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-2xl mx-auto">
+            Hover over any emblem to pause and inspect in full color.
+          </p>
+        </div>
 
-          {/* Call to action strip */}
+        <div className="bg-white border-y border-slate-200 py-10 sm:py-12">
+          <div className="max-w-7xl mx-auto">
+            <ClientLogoMarquee variant="dual" />
+          </div>
+        </div>
+
+        {/* Call to action strip */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mt-14 rounded-xl bg-[#0F293A] text-white p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">

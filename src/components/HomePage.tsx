@@ -1,11 +1,8 @@
-import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   CheckCircle2,
-  FileText,
   Phone,
 } from 'lucide-react';
 import { BLOG_ARTICLES } from '../data/blogData';
@@ -17,8 +14,8 @@ import {
   ONSITE_BENEFITS,
   PROGRAM_STEPS,
   SIX_REASONS,
-  VALUABLE_CLIENTS,
 } from '../data/siteData';
+import { ClientLogoMarquee } from './ClientLogoMarquee';
 import { ConditionMonitoringSection } from './ConditionMonitoringSection';
 import { FaqSection } from './FaqSection';
 import { HeroSection } from './HeroSection';
@@ -40,13 +37,6 @@ export function HomePage({
   onNavigateBlogs,
   onNavigateContact,
 }: HomePageProps) {
-  const [clientTab, setClientTab] = useState<'Maharashtra' | 'Karnataka'>('Maharashtra');
-
-  const previewClients = useMemo(
-    () => VALUABLE_CLIENTS.filter((c) => c.state === clientTab).slice(0, 12),
-    [clientTab]
-  );
-
   return (
     <div>
       {/* 1. Luminous Editorial Split Hero + 4-Column Proof Strip */}
@@ -222,7 +212,7 @@ export function HomePage({
                   ))}
                 </ul>
 
-                <div className="mt-7 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+                <div className="mt-7 pt-6 border-t border-white/10">
                   <button
                     type="button"
                     onClick={() => onNavigateContact('In-Situ Dynamic Balancing')}
@@ -231,15 +221,6 @@ export function HomePage({
                     <span>Book On-Site Service</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                  <a
-                    href={CONTACT_INFO.brochurePdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-[#E6A825] transition-colors"
-                  >
-                    <FileText className="w-4 h-4" aria-hidden="true" />
-                    <span>Intro Brochure (PDF)</span>
-                  </a>
                 </div>
               </div>
 
@@ -309,8 +290,8 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6. Valuable Customers Showcase (Maharashtra & Karnataka) */}
-      <section className="bg-[#F7F9FB] py-20 lg:py-24 border-b border-slate-200">
+      {/* 6. Valuable Customers Logo Marquee (Maharashtra & Karnataka) */}
+      <section className="bg-[#F7F9FB] py-16 lg:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
@@ -324,60 +305,20 @@ export function HomePage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div
-                role="group"
-                aria-label="Filter client showcase by state"
-                className="inline-flex p-1 bg-white rounded-lg border border-slate-200"
-              >
-                {(['Maharashtra', 'Karnataka'] as const).map((st) => {
-                  const active = clientTab === st;
-                  const count = VALUABLE_CLIENTS.filter((c) => c.state === st).length;
-                  return (
-                    <button
-                      key={st}
-                      type="button"
-                      onClick={() => setClientTab(st)}
-                      className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                        active
-                          ? 'bg-[#0B74A8] text-white'
-                          : 'text-[#0F293A]/75 hover:text-[#0F293A]'
-                      }`}
-                    >
-                      {st} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={onNavigateClients}
-                className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[#0B74A8] hover:text-[#085E8A] whitespace-nowrap cursor-pointer"
-              >
-                <span>See All 34 Clients</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onNavigateClients}
+              className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[#0B74A8] hover:text-[#085E8A] whitespace-nowrap self-start lg:self-end cursor-pointer"
+            >
+              <span>Explore Our Client Showcase</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200 bg-white rounded-xl overflow-hidden">
-            {previewClients.map((client) => (
-              <div
-                key={client.id}
-                className="px-5 py-4 border-r border-b border-slate-200 flex items-start gap-3 hover:bg-[#EEF4F8]/50 transition-colors"
-              >
-                <Building2 className="w-4 h-4 text-[#B57B09] shrink-0 mt-1" aria-hidden="true" />
-                <div>
-                  <p className="font-display font-semibold text-sm text-[#0F293A]">
-                    {client.name}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {client.location} · {client.sector}
-                  </p>
-                </div>
-              </div>
-            ))}
+        <div className="bg-white border-y border-slate-200 py-8 sm:py-10">
+          <div className="max-w-7xl mx-auto">
+            <ClientLogoMarquee variant="single" />
           </div>
         </div>
       </section>

@@ -62,8 +62,92 @@
   background: linear-gradient(90deg, #E6A825 0%, #E6A825 32%, #0B74A8 32%, #0B74A8 100%);
 }
 
+/* Continuous client logo marquee */
+@keyframes omega-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes omega-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.omega-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.omega-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: omega-marquee-left 42s linear infinite;
+}
+
+.omega-marquee-track-reverse {
+  animation-name: omega-marquee-right;
+  animation-duration: 46s;
+}
+
+.omega-marquee-track-wide {
+  animation-duration: 68s;
+}
+
+.omega-marquee-viewport:hover .omega-marquee-track,
+.omega-marquee-viewport:focus-within .omega-marquee-track {
+  animation-play-state: paused;
+}
+
+.omega-client-logo {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: filter 260ms ease, opacity 260ms ease, transform 260ms ease;
+}
+
+.omega-client-logo:hover,
+.omega-client-logo:focus-visible {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .omega-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  .omega-marquee-duplicate {
+    display: none;
+  }
+  .omega-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

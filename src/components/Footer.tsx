@@ -1,4 +1,4 @@
-import { FileText, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_INFO, CORE_SERVICES } from '../data/siteData';
 import { NavKey } from './Navbar';
 
@@ -44,16 +44,6 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
               balancing, and NDT inspection partner for sugar, co-generation, and power plants
               across Maharashtra and Karnataka.
             </p>
-
-            <a
-              href={CONTACT_INFO.brochurePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#E6A825] transition-colors border border-white/20 rounded-md px-3.5 py-2 hover:border-[#E6A825]/60"
-            >
-              <FileText className="w-4 h-4 text-[#E6A825]" aria-hidden="true" />
-              <span>View Company Profile (PDF)</span>
-            </a>
           </div>
 
           {/* Navigation Column */}
